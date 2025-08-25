@@ -12,20 +12,20 @@ import java.util.Set;
 import com.s8.base.io.files.mime.MimeParser;
 import com.s8.base.io.files.mime.MimeType;
 
-public class S8BuildResourcesScanner {
+public class S8ResourcesScanner {
 
 	public final Path rootPath;
 	
 	
 	public final boolean isVerbose;
 	
-	public S8BuildResourcesScanner(String localRootPathname, boolean isVerbose) {
+	public S8ResourcesScanner(String localRootPathname, boolean isVerbose) {
 		super();
 		this.rootPath = Path.of(localRootPathname);
 		this.isVerbose = isVerbose;
 	}
 	
-	public void scan(Set<MimeType> filteredTypes, List<S8WebResource> resources) throws IOException {
+	public void scan(Set<MimeType> filteredTypes, List<S8Resource> resources) throws IOException {
 		
 		Files.walkFileTree(rootPath, new FileVisitor<Path>() {
 
@@ -43,7 +43,7 @@ public class S8BuildResourcesScanner {
 					String webPathname = rootPath.relativize(path).toString();
 					MimeType fileType = MimeParser.parseFilename(webPathname);
 					if(fileType != null && filteredTypes.contains(fileType)) {
-						S8WebResource resource = new S8WebResource();
+						S8Resource resource = new S8Resource();
 						resource.path = webPathname;
 						resource.size = attributes.size();
 						resource.type = fileType;

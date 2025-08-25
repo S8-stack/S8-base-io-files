@@ -18,7 +18,7 @@ public class S8WebResources {
 	public String rootPathname;
 	
 	@JSON_Field(name = "resources")
-	public List<S8WebResource> resources = new ArrayList<>();
+	public List<S8Resource> resources = new ArrayList<>();
 	
 	
 	/**
@@ -46,7 +46,7 @@ public class S8WebResources {
 	 * @param assetBuilder
 	 */
 	@XML_SetElement(name = "rsrc")
-	public void appendResource(S8WebResource resource) {
+	public void appendResource(S8Resource resource) {
 		this.resources.add(resource);
 	}
 
@@ -56,7 +56,7 @@ public class S8WebResources {
 	 * @param assetBuilder
 	 */
 	@XML_GetElement(name = "rsrc")
-	public void getResources(Consumer<S8WebResource> consumer) {
+	public void getResources(Consumer<S8Resource> consumer) {
 		if(resources != null) { resources.forEach(consumer); }
 	}
 	

@@ -27,7 +27,7 @@ public enum MimeType {
 	/**
 	 * application/octet-stream for sending byte chain to the client
 	 */
-	OCTET_STREAM(APPLICATION, "octet-stream", ".glsh"),
+	OCTET_STREAM(APPLICATION, "octet-stream", new String[]{ ".glsh", ".dat"}),
 	
 	JS(APPLICATION, "javascript", ".js"),
 	
@@ -55,11 +55,6 @@ public enum MimeType {
 	
 	MP4(VIDEO, "mp4", ".mp4"),
 	
-	CSS(MimeTopType.TEXT, "css", ".css"),
-	
-	HTML(MimeTopType.TEXT, "html", ".html"),
-	
-	CSV(MimeTopType.TEXT, "csv", ".csv"),
 	
 	PNG(IMAGE, "png", ".png"),
 	
@@ -67,9 +62,23 @@ public enum MimeType {
 	
 	JPEG(IMAGE, "jpeg", ".jpeg"), 
 	
-	TEXT(MimeTopType.TEXT, "text", ".jpeg"),
+
+	CSS(MimeTopType.TEXT, "css", ".css"),
+	
+	HTML(MimeTopType.TEXT, "html", ".html"),
+	
+	
+	/**
+	 * There is an RFC which covers it and says to use text/csv.
+
+	This RFC updates RFC 4180.
+	 */
+	CSV(MimeTopType.TEXT, "csv", ".csv"),
+	
+	TEXT(MimeTopType.TEXT, "plain", ".jpeg"),
 	
 	JAVA(MimeTopType.TEXT, "x-java-source", ".java");
+	
 	
 	
 	public MimeTopType topType;
@@ -81,7 +90,7 @@ public enum MimeType {
 	
 	private MimeType(MimeTopType topType, String template, String... extensions) {
 		this.topType = topType;
-		this.template = topType.template+"/"+template;
+		this.template = topType.template + '/' + template;
 		this.extensions = extensions;
 	}
 	

@@ -18,7 +18,9 @@ public class MimeParser {
 
 		switch(fileExtension){
 		
-		case ".glsh" : return MimeType.OCTET_STREAM;
+		case ".glsh" : 
+		case ".dat" : 
+				return MimeType.OCTET_STREAM;
 		
 		case ".js" : return MimeType.JS;
 		

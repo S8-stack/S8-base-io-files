@@ -9,9 +9,9 @@ import com.s8.base.io.xml.annotations.XML_SetAttribute;
 import com.s8.base.io.xml.annotations.XML_SetValue;
 import com.s8.base.io.xml.annotations.XML_Type;
 
-@JSON_Type(name = "S8WebResource")
+@JSON_Type(name = "S8Resource")
 @XML_Type(name = "file")
-public class S8WebResource {
+public class S8Resource {
 
 
 	@JSON_Field(name = "type")
@@ -22,7 +22,6 @@ public class S8WebResource {
 
 	@JSON_Field(name = "path")
 	public String path;
-	
 	
 	@XML_GetValue
 	public String getPath() {
@@ -53,7 +52,5 @@ public class S8WebResource {
 	public void setType(MimeType type) {
 		this.type = type;
 	}
-	
-	
 	
 }

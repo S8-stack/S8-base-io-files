@@ -23,9 +23,9 @@ public class XmlExploreResources {
 		String localRootPathname = "/Users/pc/qx/git/S8-bohr-io-neon/web-sources/S8-core-bohr-neon";
 		String webRootPathname = "/S8-core-bohr-neon";
 		
-		S8BuildResourcesScanner scanner = new S8BuildResourcesScanner(localRootPathname, true);
+		S8ResourcesScanner scanner = new S8ResourcesScanner(localRootPathname, true);
 		
-		List<S8WebResource> list = new ArrayList<>();
+		List<S8Resource> list = new ArrayList<>();
 		scanner.scan(Set.of(MimeType.CSS, MimeType.JS, MimeType.HTML), list);
 		
 		S8WebResources resources = new S8WebResources();
