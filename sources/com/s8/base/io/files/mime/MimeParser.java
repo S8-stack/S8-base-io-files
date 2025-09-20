@@ -49,9 +49,26 @@ public class MimeParser {
 		case ".jpg" : 
 		case ".jpeg" : return MimeType.JPEG;
 		
-		case ".txt" : return MimeType.TEXT;
+		
+		/* text */
+		case ".txt" : 
+		case ".vsh" : /* vertex shader */
+		case ".fsh" : /* fragment shader */
+			return MimeType.TEXT;
 		
 		default : return null;
 		}
+	}
+	
+	
+	/**
+	 * 
+	 * @param filename
+	 * @param defaultType
+	 * @return
+	 */
+	public static MimeType parseFilename(String filename, MimeType defaultType) {
+		MimeType type = parseFilename(filename);
+		return type != null ? type : defaultType;
 	}
 }

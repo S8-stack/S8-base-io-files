@@ -2,9 +2,13 @@
  * 
  */
 
-import com.s8.meta.modular.S8Module;
+import com.s8.base.io.files.S8BaseIoFiles;
+import com.s8.meta.modular.S8ModuleDescriptor;
 
-@S8Module(target = "S8-base-io-files")
+/**
+ * 
+ */
+@S8ModuleDescriptor(def = S8BaseIoFiles.class)
 open module com.s8.base.io.files {
 	
 

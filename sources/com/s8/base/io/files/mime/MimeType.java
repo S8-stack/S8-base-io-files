@@ -75,7 +75,7 @@ public enum MimeType {
 	 */
 	CSV(MimeTopType.TEXT, "csv", ".csv"),
 	
-	TEXT(MimeTopType.TEXT, "plain", ".jpeg"),
+	TEXT(MimeTopType.TEXT, "plain", ".jpeg", ".jpg"),
 	
 	JAVA(MimeTopType.TEXT, "x-java-source", ".java");
 	
@@ -158,6 +158,33 @@ public enum MimeType {
 		}
 		String extension = matcher.group(1);
 		return EXTENSIONS.get(extension);
+	}
+	
+	
+	public static MimeType parse(String filename) {
+		return MimeParser.parseFilename(filename);
+	}
+	
+	
+	
+	/**
+	 * 
+	 * @param pathname
+	 * @return
+	 */
+	public String[] getPathnameVariants(String pathname) {
+		if(extensions.length < 2) {
+			return new String[] { pathname };
+		}
+		else {
+			String mainName = pathname.substring(0, pathname.lastIndexOf('.'));
+			int n = extensions.length;
+			String[] variants = new String[n];
+			for(int i = 0; i<n; i++) {
+				variants[i] = mainName.concat(extensions[i]);
+			}
+			return variants;
+		}
 	}
 	
 
