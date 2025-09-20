@@ -161,7 +161,7 @@ public enum MimeType {
 	}
 	
 	
-	public static MimeType parse(String filename) {
+	public static MimeType parseFilename(String filename) throws IOException {
 		return MimeParser.parseFilename(filename);
 	}
 	
@@ -171,13 +171,16 @@ public enum MimeType {
 	 * 
 	 * @param pathname
 	 * @return
+	 * @throws IOException 
 	 */
-	public String[] getPathnameVariants(String pathname) {
+	public String[] getPathnameVariants(String pathname) throws IOException {
 		if(extensions.length < 2) {
 			return new String[] { pathname };
 		}
 		else {
-			String mainName = pathname.substring(0, pathname.lastIndexOf('.'));
+			int index = pathname.lastIndexOf('.');
+			if(index < 0) { throw new IOException("No extension for the pathname"); }
+			String mainName = pathname.substring(0, index);
 			int n = extensions.length;
 			String[] variants = new String[n];
 			for(int i = 0; i<n; i++) {
