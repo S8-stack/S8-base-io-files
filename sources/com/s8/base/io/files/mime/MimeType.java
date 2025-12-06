@@ -117,7 +117,7 @@ public enum MimeType {
 			
 			EXTENSIONS = new HashMap<>();
 			
-			try (InputStream inputStream = MimeType.class.getResourceAsStream("types.xml")){
+			try (InputStream _ = MimeType.class.getResourceAsStream("types.xml")){
 				for(MimeType type : values()) {
 					MAP.put(type.template, type);
 					if(type.extensions!=null) {
