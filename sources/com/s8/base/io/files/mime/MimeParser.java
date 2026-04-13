@@ -17,7 +17,7 @@ public class MimeParser {
 
 		int index = filename.lastIndexOf('.');
 
-		if(index < 0) { throw new IOException("No extension for the pathname"); }
+		if(index < 0) { return null; }
 
 		String fileExtension = filename.substring(index);
 

@@ -179,7 +179,8 @@ public enum MimeType {
 		}
 		else {
 			int index = pathname.lastIndexOf('.');
-			if(index < 0) { throw new IOException("No extension for the pathname"); }
+			if(index < 0) { return new String[] { pathname }; }
+			
 			String mainName = pathname.substring(0, index);
 			int n = extensions.length;
 			String[] variants = new String[n];
