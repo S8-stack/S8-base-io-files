@@ -2,8 +2,8 @@
  * 
  */
 
+import com.s8.api.meta.S8ModuleDescriptor;
 import com.s8.base.io.files.S8BaseIoFiles;
-import com.s8.meta.env.modular.S8ModuleDescriptor;
 
 /**
  * 
@@ -15,8 +15,10 @@ open module com.s8.base.io.files {
 	exports com.s8.base.io.files;
 	exports com.s8.base.io.files.mime;
 	
+	requires transitive com.s8.api;
+	
 	requires transitive com.s8.base.io.json;
 	requires transitive com.s8.base.io.xml;
-	requires transitive com.s8.meta.env;
+	
 	
 }
